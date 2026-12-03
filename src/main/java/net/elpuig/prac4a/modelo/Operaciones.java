@@ -21,12 +21,14 @@ public class Operaciones {
 
         try (Connection c = ConexBD.getConnection();
              PreparedStatement sentencia = c.prepareStatement(sql)) {
+            Mensaje mensaje = null;
             sentencia.setString(1, destino);
             try(ResultSet rs = sentencia.executeQuery()) {
                 while (rs.next()) {
-                    Mensaje mensaje = new Mensaje(rs.getString("remitente"), rs.getString("destinatario"), rs.getString("texto"));
+                    mensaje = new Mensaje(rs.getString("remitente"), rs.getString("destinatario"), rs.getString("texto"));
                 }
-            }
+            }                "SELECT remitente, destinatario, texto FROM mensajes WHERE destinatario=?";
+
             mensajes.add(mensaje);
         }
         return mensajes;

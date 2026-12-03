@@ -23,16 +23,14 @@ public class Operaciones {
              PreparedStatement sentencia = c.prepareStatement(sql)) {
             sentencia.setString(1, destino);
             try(ResultSet rs = sentencia.executeQuery()) {
-                    while (rs.next()) {
-                        Mensaje mensaje = new Mensaje(rs.getString("remitente"), rs.getString("destinatario"), rs.getString("texto"));
-                    }
+                while (rs.next()) {
+                    Mensaje mensaje = new Mensaje(rs.getString("remitente"), rs.getString("destinatario"), rs.getString("texto"));
                 }
-                mensajes.add(mensaje);
             }
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mensajes.add(mensaje);
         }
+        return mensajes;
+    }
 //        if (mensajes.size()>0) {
 //            for (Mensaje m:mensajes) {
 //                if (destino.equalsIgnoreCase(m.getDestino())) {
@@ -44,10 +42,10 @@ public class Operaciones {
 //            }
 //        }
 
-        return mensajes;
-    }
 
-    public synchronized void grabaMensaje(Mensaje m) {
-        Operaciones.mensajes.add(m);
-    }
+public synchronized void grabaMensaje(Mensaje m) {
+    Operaciones.mensajes.add(m);
+}
+
+
 }
